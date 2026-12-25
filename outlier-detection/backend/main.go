@@ -22,7 +22,11 @@ func main() {
 
 	initialErrorRate := 0
 	if tmp, err := strconv.Atoi(os.Getenv("ERROR_RATE")); err == nil {
-		initialErrorRate = tmp
+		if tmp >= 0 && tmp <= 100 {
+			initialErrorRate = tmp
+		} else {
+			log.Printf("Ignoring invalid ERROR_RATE: %d (must be 0-100)\n", tmp)
+		}
 	}
 	errorRate.Store(int32(initialErrorRate))
 
